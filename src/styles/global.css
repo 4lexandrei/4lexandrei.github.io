@@ -1,13 +1,33 @@
 @import "./reset.css";
 
+:root {
+  --text-xs: clamp(0.7rem, 0.8vw, 0.75rem);
+  --text-sm: clamp(0.8rem, 1vw, 0.875rem);
+  --text-base: clamp(0.9rem, 1.1vw, 1rem);
+  --text-lg: clamp(1.05rem, 1.5vw, 1.25rem);
+
+  --text-h1: clamp(2.5rem, 7vw, 5.5rem);
+  --text-h2: clamp(2rem, 5vw, 3.5rem);
+  --text-h3: clamp(1.5rem, 3vw, 2rem);
+}
+
 html {
   background-color: #1e2122;
   font-family: var(--font-jetbrains-mono), sans-serif;
+  font-size: var(--text-base);
   color: #ab9b7d;
   scroll-behavior: smooth;
+  scroll-snap-type: y mandatory;
 }
 
 body {
   width: 100%;
   line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
 }

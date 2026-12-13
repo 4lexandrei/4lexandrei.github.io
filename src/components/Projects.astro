@@ -1,0 +1,165 @@
+---
+import Divider from "./Divider.astro";
+
+const projects = [
+  {
+    name: "neobsync.nvim",
+    description: "Neovim plugin that allows synchronization with Obsidian",
+    technologies: [{ name: "Lua", icon: "lua" }],
+    github: "https://github.com/4lexandrei/neobsync.nvim",
+  },
+  {
+    name: "neobsync-obsidian",
+    description: "Obsidian plugin that allows synchronization with neovim",
+    technologies: [{ name: "Typescript", icon: "typescript" }],
+    github: "https://github.com/4lexandrei/neobsync-obsidian",
+  },
+  {
+    name: ".dotfiles",
+    description: "My dotfiles configuration",
+    technologies: [
+      { name: "Bash", icon: "gnubash" },
+      { name: "QT", icon: "qt" },
+      { name: "Lua", icon: "lua" },
+    ],
+    github: "https://github.com/4lexandrei/.dotfiles",
+  },
+];
+---
+
+<section id="projects">
+  <div class="section-header">
+    <h2>Projects</h2>
+  </div>
+
+  <div class="projects-grid">
+    {projects.map((project) => (
+      <article class="project-card">
+        <div class="project-content">
+          <h3>
+            <a
+              class="project-title"
+              href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {project.name}
+            </a>
+          </h3>
+
+          <p>{project.description}</p>
+
+          <Divider text="TECHNOLOGIES USED" align="start" />
+
+          <ul class="technologies" aria-label="Technologies used">
+            {project.technologies.map((technology) => (
+              <li title={technology.name}>
+                <img
+                  src={`https://cdn.simpleicons.org/${technology.icon}/AB9B7D`}
+                  width="24"
+                  height="24"
+                  alt=""
+                  loading="lazy"
+                />
+                <span>{technology.name}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  #projects {
+    padding: 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100dvh;
+    height: auto;
+  }
+
+  .section-header {
+    margin-block: 2rem;
+  }
+
+  .section-header h2 {
+    font-size: var(--text-h2);
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  @media (max-width: 760px) {
+    .projects-grid {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+  }
+
+  .project-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+  }
+
+  .project-content {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .project-title:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    cursor: pointer;
+  }
+
+  .technologies {
+    margin-block: 0.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+  }
+
+  ul {
+    list-style-type: none;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .project-links {
+    position: relative;
+    z-index: 1;
+    display: flex;
+  }
+
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  @media (max-width: 480px) {
+    #projects {
+      padding: 2rem;
+    }
+    .section-header {
+      margin-block: 2.5rem;
+    }
+  }
+</style>

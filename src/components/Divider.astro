@@ -1,0 +1,41 @@
+---
+interface Props {
+  text?: string;
+  align?: "start" | "center" | "end";
+}
+
+const { text, align = "center" } = Astro.props;
+---
+
+<div class:list={["divider", `divider-${align}`]}>
+  {text ? (
+    <>
+      {align !== "start" && <span class="divider-line"></span>}
+      <span class="divider-text">{text}</span>
+      {align !== "end" && <span class="divider-line"></span>}
+    </>
+  ) : (
+    <span class="divider-line"></span>
+  )}
+</div>
+
+<style>
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+  }
+
+  .divider-line {
+    flex: 1;
+    height: 1px;
+    background-color: #ab9b7d;
+  }
+
+  .divider-text {
+    color: #ab9b7d;
+    white-space: nowrap;
+    font-size: 0.6rem;
+  }
+</style>

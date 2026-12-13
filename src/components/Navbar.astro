@@ -1,5 +1,11 @@
 ---
-const navigation = [{ label: "/home", href: "#top" }];
+const navigation = [
+  { label: "/home", href: "#home" },
+  {
+    label: "/projects",
+    href: "#projects",
+  },
+];
 ---
 
 <header>
@@ -14,6 +20,20 @@ const navigation = [{ label: "/home", href: "#top" }];
           <a href={item.href}>{item.label}</a>
         </li>
       ))}
+
+      <a
+        href="https://github.com/4lexandrei"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <img
+          src="https://cdn.simpleicons.org/github/AB9B7D"
+          alt=""
+          width="24"
+          height="24"
+          loading="lazy"
+        />
+      </a>
     </ul>
   </nav>
 </header>
@@ -50,5 +70,17 @@ const navigation = [{ label: "/home", href: "#top" }];
   a {
     text-decoration: none;
     color: inherit;
+  }
+
+  @media (max-width: 480px) {
+    header {
+      height: 3.5rem;
+    }
+    nav {
+      margin-inline: 1.2rem;
+    }
+    .navigation a {
+      font-size: 0.7rem;
+    }
   }
 </style>
