@@ -1,4 +1,8 @@
 ---
+import "../styles/global.css";
+import { Font } from "astro:assets";
+import Navbar from "../components/Navbar.astro";
+import Home from "../components/Home.astro";
 ---
 
 <html lang="en">
@@ -8,9 +12,11 @@
     <link rel="icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
-    <title>Astro</title>
+    <Font cssVariable="--font-jetbrains-mono" />
+    <title>4lexandrei</title>
   </head>
-  <body>
-    <h1>Astro</h1>
+  <body id="top">
+    <Navbar />
+    <Home />
   </body>
 </html>

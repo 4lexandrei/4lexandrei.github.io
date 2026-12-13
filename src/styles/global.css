@@ -1,0 +1,13 @@
+@import "./reset.css";
+
+html {
+  background-color: #1e2122;
+  font-family: var(--font-jetbrains-mono), sans-serif;
+  color: #ab9b7d;
+  scroll-behavior: smooth;
+}
+
+body {
+  width: 100%;
+  line-height: 1.5;
+}
